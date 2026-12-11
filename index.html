@@ -63,7 +63,7 @@
   .links { display: flex; align-items: center; gap: 28px; font-size: 15px; }
   .links a { text-decoration: none; color: var(--muted); }
   .links a:hover { color: var(--ink); }
-  @media (max-width: 720px) { .links a:not(.btn) { display: none; } }
+  @media (max-width: 720px) { .links a:not(.btn):not(.badge) { display: none; } }
 
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 999px; border: 0;
     font: 600 16px var(--text); text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .12s ease-out, background-color .15s; }
@@ -90,12 +90,8 @@
 
   .badge { display: inline-block; line-height: 0; padding: 0; }
   .badge img { height: 60px; width: auto; }
-  .avail { font-size: 14px; line-height: 1.45; color: var(--muted); }
-  .avail b { display: block; font-weight: 600; color: var(--ink); }
-
-  /* The header button stays out of the way while the hero's own App Store badge is on screen. */
-  .js .links .btn { transition: opacity .2s ease-out, transform .2s ease-out; }
-  .js header.hero-cta-visible .links .btn { opacity: 0; transform: translateY(-4px); pointer-events: none; }
+  /* The App Store badge lives in the header bar, which stays on screen the whole way down. */
+  .links .badge img { height: 40px; }
 
   /* A phone is where people arrive from: headline, badge and the working demo all on the first screen. */
   @media (max-width: 720px) {
@@ -104,9 +100,7 @@
     .hero-grid { gap: 28px; }
     .hero h1 { font-size: clamp(46px, 13.4vw, 56px); margin-bottom: 14px; text-wrap: balance; }
     .hero .lede { font-size: 16.5px; line-height: 1.5; text-wrap: pretty; }
-    .hero .cta { margin-top: 20px; gap: 14px 16px; flex-wrap: nowrap; }
-    .hero .badge img { height: 52px; }
-    .hero .avail { font-size: 13px; }
+    .hero .cta { display: none; } /* on a phone the header badge is the download button */
     .set .set-head { margin-top: 16px; }
     .set .set-row { margin-top: 12px; }
     .hint { margin-top: 12px; }
@@ -325,7 +319,7 @@
       Spottr
     </a>
     <nav class="links" aria-label="Main">
-      <a class="btn btn-ink" href="https://apps.apple.com/app/id6835313391">Download</a>
+      <a class="badge" href="https://apps.apple.com/app/id6835313391"><img src="app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>
     </nav>
   </div>
 </header>
@@ -338,7 +332,6 @@
         <p class="lede">Most people train for months and see no progress. Spottr takes the guesswork out of every workout and gets you to your goals faster.</p>
         <div class="cta dl" id="heroCta">
           <a class="badge" href="https://apps.apple.com/app/id6835313391"><img src="app-store-badge.svg" width="180" height="60" alt="Download on the App Store"></a>
-          <p class="avail"><b>Free on iPhone</b>Android coming soon</p>
         </div>
       </div>
 
@@ -557,10 +550,6 @@
   // Header hairline once scrolled.
   const header = document.querySelector('header');
   addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
-  // The header Download button appears once the hero's App Store badge has scrolled away.
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => header.classList.toggle('hero-cta-visible', e.isIntersecting), { rootMargin: '-56px 0px 0px 0px' }).observe(document.getElementById('heroCta'));
-  }
 
   // Scroll reveals: each marked block settles in once; numbers count up; the goal bar fills.
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
