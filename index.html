@@ -45,12 +45,12 @@
   :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 8px; }
   .wrap { width: min(1120px, 100% - 40px); margin: 0 auto; }
   p { margin: 0; }
-  .lede { font-size: 19px; color: var(--muted); max-width: 34em; }
+  .lede { font-size: 19px; color: var(--muted); max-width: 34em; text-wrap: pretty; }
 
   /* Headlines in narrow Archivo, numbers too. */
   h1, h2, .num { font-family: var(--num); font-stretch: 75%; font-weight: 650; letter-spacing: -0.01em; }
   h1 { font-size: clamp(56px, 9vw, 112px); line-height: 0.92; margin: 0 0 28px; }
-  h2 { font-size: clamp(40px, 5.4vw, 64px); line-height: 0.98; margin: 0 0 20px; }
+  h2 { font-size: clamp(40px, 5.4vw, 64px); line-height: 0.98; margin: 0 0 20px; text-wrap: balance; }
   h3 { font: 600 18px/1.35 var(--text); margin: 0 0 4px; }
   .num { font-variant-numeric: tabular-nums; }
 
@@ -63,7 +63,7 @@
   .links { display: flex; align-items: center; gap: 28px; font-size: 15px; }
   .links a { text-decoration: none; color: var(--muted); }
   .links a:hover { color: var(--ink); }
-  @media (max-width: 720px) { .links a:not(.btn) { display: none; } }
+  @media (max-width: 720px) { .links a:not(.btn):not(.badge) { display: none; } }
 
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 999px; border: 0;
     font: 600 16px var(--text); text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .12s ease-out, background-color .15s; }
@@ -90,6 +90,25 @@
 
   .badge { display: inline-block; line-height: 0; padding: 0; }
   .badge img { height: 60px; width: auto; }
+  /* The App Store badge lives in the header bar, which stays on screen the whole way down. */
+  .links .badge img { height: 40px; }
+
+  /* A phone is where people arrive from: headline, badge and the working demo all on the first screen. */
+  @media (max-width: 720px) {
+    .nav { height: 56px; }
+    .hero { padding: 8px 0 32px; }
+    .hero-grid { gap: 28px; }
+    .hero h1 { font-size: clamp(46px, 13.4vw, 56px); margin-bottom: 14px; text-wrap: balance; }
+    .hero .lede { font-size: 16.5px; line-height: 1.5; text-wrap: pretty; }
+    .hero .cta { display: none; } /* on a phone the header badge is the download button */
+    .set .set-head { margin-top: 16px; }
+    .set .set-row { margin-top: 12px; }
+    .hint { margin-top: 12px; }
+  }
+  /* Until the first tap, the tick breathes once every few seconds so people know the card is live. */
+  .tick.nudge { animation: nudge 2.6s ease-in-out 1.2s infinite; }
+  @keyframes nudge { 0%, 70%, 100% { transform: scale(1); border-color: var(--seal); } 80% { transform: scale(1.07); border-color: var(--orange); } }
+  @media (prefers-reduced-motion: reduce) { .tick.nudge { animation: none; } }
   .btn-dl { height: 60px; padding: 0 28px 0 22px; gap: 12px; }
   .btn-dl svg { width: 26px; height: 26px; }
   .btn-dl span { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; font-size: 18px; }
@@ -300,7 +319,7 @@
       Spottr
     </a>
     <nav class="links" aria-label="Main">
-      <a class="btn btn-ink" href="https://apps.apple.com/app/id6835313391">Download</a>
+      <a class="badge" href="https://apps.apple.com/app/id6835313391"><img src="app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>
     </nav>
   </div>
 </header>
@@ -311,7 +330,7 @@
       <div>
         <h1>Know what to lift next.</h1>
         <p class="lede">Most people train for months and see no progress. Spottr takes the guesswork out of every workout and gets you to your goals faster.</p>
-        <div class="cta dl">
+        <div class="cta dl" id="heroCta">
           <a class="badge" href="https://apps.apple.com/app/id6835313391"><img src="app-store-badge.svg" width="180" height="60" alt="Download on the App Store"></a>
         </div>
       </div>
@@ -331,7 +350,7 @@
                 <div class="today num"><span id="w">82.5</span><span class="x">×</span><span id="r">8</span><span class="unit">kg</span></div>
                 <span class="beat" id="beat">2.5 kg more than last time</span>
               </div>
-              <button class="tick" id="tick" type="button" aria-label="Log set 1">
+              <button class="tick nudge" id="tick" type="button" aria-label="Log set 1">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
               </button>
             </div>
@@ -623,7 +642,7 @@
   $('tick').addEventListener('click', () => {
     const e = W[ex];
     done[ex] = set + 1;
-    const t = $('tick'); t.classList.add('pop'); setTimeout(() => t.classList.remove('pop'), 350);
+    const t = $('tick'); t.classList.remove('nudge'); t.classList.add('pop'); setTimeout(() => t.classList.remove('pop'), 350);
     if (set + 1 < e.sets.length) {
       set++; draw();
       const s = e.sets[set];
