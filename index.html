@@ -247,6 +247,24 @@
   .plan .btn { margin-top: auto; align-self: flex-start; }
   .plan.pro .btn { background: #fff; color: var(--ink); }
 
+  /* ---------- How to do it: the app's own pictures, fading between the two ends of the rep ---------- */
+  .move .load-top b { font: 600 22px/1.2 var(--text); color: var(--ink); }
+  .move .tags { display: flex; gap: 6px; margin-top: 8px; }
+  .move .tags span { font: 500 12px var(--text); padding: 4px 10px; border-radius: 99px; background: var(--paper); color: var(--muted); }
+  .pic { position: relative; aspect-ratio: 3 / 2; margin: 18px 0 8px; border-radius: 18px; overflow: hidden; background: #E8E8E8; }
+  .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pic img + img { animation: rep 3.2s ease-in-out infinite; }
+  @keyframes rep { 0%, 34% { opacity: 0; } 50%, 84% { opacity: 1; } 100% { opacity: 0; } }
+  .pic-note { font-size: 12px; color: var(--muted); text-align: center; }
+  .steps { list-style: none; counter-reset: step; padding: 16px 0 0; margin: 16px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 15px; line-height: 1.45; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
+  .steps li::before { content: counter(step); width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font: 600 12px/24px var(--text); text-align: center; }
+  .more-moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .more-moves figure { margin: 0; }
+  .more-moves img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; background: #E8E8E8; }
+  .more-moves figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .pic img + img { animation: none; opacity: 0; } }
+
   /* ---------- Scrolling: things settle in as they arrive, once, and never when motion is reduced ---------- */
   .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 80ms); }
   .js [data-reveal].in { opacity: 1; transform: none; }
@@ -348,6 +366,36 @@
           </div>
         </div>
         <p class="hint" id="hint">Try it: tap the tick to log a set.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="moves">
+    <div class="wrap feat">
+      <div class="f-copy" data-reveal>
+        <h2>See every move done right.</h2>
+        <p class="lede">All 231 exercises come with a picture of the move, start to finish, and the muscles it works in orange. Steps and a tip sit right under it, so you never guess at form.</p>
+      </div>
+      <div class="f-visual">
+        <div class="card move" data-reveal>
+          <div class="load-top"><b>Bench Press</b></div>
+          <div class="tags"><span>Chest</span><span>Barbell</span></div>
+          <div class="pic" role="img" aria-label="Bench Press, from arms straight to the bar at mid-chest, with the chest, front delts and triceps in orange">
+            <img src="exercises/001-bench-press.webp" width="810" height="540" alt="" loading="lazy">
+            <img src="exercises/001-bench-press-b.webp" width="810" height="540" alt="" loading="lazy">
+          </div>
+          <p class="pic-note">Works chest, front delts and triceps, in orange</p>
+          <ol class="steps">
+            <li>Lie with eyes under the bar, feet flat, shoulder blades pinched together.</li>
+            <li>Lower the bar to mid-chest with elbows about 45° from your body.</li>
+            <li>Press up and slightly back until your arms are straight.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="more-moves f-rest" data-reveal>
+        <figure><img src="exercises/029-squat.webp" width="810" height="540" alt="Squat" loading="lazy"><figcaption>Squat</figcaption></figure>
+        <figure><img src="exercises/014-deadlift.webp" width="810" height="540" alt="Deadlift" loading="lazy"><figcaption>Deadlift</figcaption></figure>
+        <figure><img src="exercises/021-lat-pulldown.webp" width="810" height="540" alt="Lat Pulldown" loading="lazy"><figcaption>Lat Pulldown</figcaption></figure>
       </div>
     </div>
   </section>
