@@ -5,13 +5,13 @@
 <meta name="apple-itunes-app" content="app-id=6835313391">
 <script>if(location.protocol==="http:"&&!/^(localhost|127\.)/.test(location.hostname))location.replace("https:"+location.href.slice(5))</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spottr: the iPhone gym app that tells you what to lift next</title>
+<title>Spottr: the gym app that tells you what to lift next</title>
 <meta name="description" content="Most people train for months and see no progress. Spottr takes the guesswork out of every workout and gets you to your goals faster.">
 <meta name="theme-color" content="#EDEEEF">
-<meta property="og:title" content="Spottr: the iPhone gym app that tells you what to lift next">
+<meta property="og:title" content="Spottr: the gym app that tells you what to lift next">
 <meta property="og:description" content="Most people train for months and see no progress. Spottr takes the guesswork out of every workout and gets you to your goals faster.">
 <meta property="og:image" content="https://spottr.me/icon-512.png">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js",/Android/i.test(navigator.userAgent)?"android":"not-android")</script>
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -61,6 +61,7 @@
   .brand { display: flex; align-items: center; gap: 10px; font: 600 19px var(--text); letter-spacing: -0.02em; text-decoration: none; }
   .brand img { width: 32px; height: 32px; border-radius: 8px; }
   .links { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+  .links .badge + .badge { margin-left: -16px; } /* the two store badges sit 12px apart */
   .links a { text-decoration: none; color: var(--muted); }
   .links a:hover { color: var(--ink); }
   @media (max-width: 720px) { .links a:not(.btn):not(.badge) { display: none; } }
@@ -92,6 +93,11 @@
   .badge img { height: 60px; width: auto; }
   /* The App Store badge lives in the header bar, which stays on screen the whole way down. */
   .links .badge img { height: 40px; }
+  /* Google asks for the Play badge at least as big as the App Store one: same height here. */
+  .badge.play img { height: 60px; }
+  .links .badge.play img { height: 40px; }
+  /* On a phone the header holds one badge: the store for that phone (Android: Play, else App Store). */
+  @media (max-width: 720px) { html.android .links .badge.apple, html.not-android .links .badge.play { display: none; } }
 
   /* A phone is where people arrive from: headline, badge and the working demo all on the first screen. */
   @media (max-width: 720px) {
@@ -319,7 +325,8 @@
       Spottr
     </a>
     <nav class="links" aria-label="Main">
-      <a class="badge" href="https://apps.apple.com/app/id6835313391"><img src="app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>
+      <a class="badge apple" href="https://apps.apple.com/app/id6835313391"><img src="app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>
+      <a class="badge play" href="https://play.google.com/store/apps/details?id=com.medasgi.spottr"><img src="google-play-badge.png" width="134" height="40" alt="Get it on Google Play"></a>
     </nav>
   </div>
 </header>
@@ -331,7 +338,8 @@
         <h1>Know what to lift next.</h1>
         <p class="lede">Most people train for months and see no progress. Spottr takes the guesswork out of every workout and gets you to your goals faster.</p>
         <div class="cta dl" id="heroCta">
-          <a class="badge" href="https://apps.apple.com/app/id6835313391"><img src="app-store-badge.svg" width="180" height="60" alt="Download on the App Store"></a>
+          <a class="badge apple" href="https://apps.apple.com/app/id6835313391"><img src="app-store-badge.svg" width="180" height="60" alt="Download on the App Store"></a>
+          <a class="badge play" href="https://play.google.com/store/apps/details?id=com.medasgi.spottr"><img src="google-play-badge.png" width="201" height="60" alt="Get it on Google Play"></a>
         </div>
       </div>
 
@@ -508,7 +516,7 @@
             <li>Charts, personal records and your weekly goal</li>
             <li>5 routines and 3 months of history</li>
           </ul>
-          <a class="btn btn-ink" href="https://apps.apple.com/app/id6835313391">Download free</a>
+          <a class="btn btn-ink store" href="https://apps.apple.com/app/id6835313391">Download free</a>
         </div>
         <div class="plan pro" data-reveal style="--i:1">
           <h3>Pro</h3>
@@ -520,7 +528,7 @@
             <li>Lift goals, warm-ups, calories and protein</li>
             <li>Unlimited routines and your full history</li>
           </ul>
-          <a class="btn" href="https://apps.apple.com/app/id6835313391">Download and try Pro</a>
+          <a class="btn store" href="https://apps.apple.com/app/id6835313391">Download and try Pro</a>
         </div>
       </div>
     </div>
@@ -529,7 +537,8 @@
   <section class="closing">
     <div class="wrap">
       <h2 data-reveal>Your next set is waiting.</h2>
-      <div class="cta"><a class="badge" href="https://apps.apple.com/app/id6835313391"><img src="app-store-badge.svg" width="180" height="60" alt="Download on the App Store"></a></div>
+      <div class="cta"><a class="badge apple" href="https://apps.apple.com/app/id6835313391"><img src="app-store-badge.svg" width="180" height="60" alt="Download on the App Store"></a>
+          <a class="badge play" href="https://play.google.com/store/apps/details?id=com.medasgi.spottr"><img src="google-play-badge.png" width="201" height="60" alt="Get it on Google Play"></a></div>
     </div>
   </section>
 </main>
@@ -547,6 +556,9 @@
 </footer>
 
 <script>
+  // On an Android phone the Download buttons open Google Play.
+  if (document.documentElement.classList.contains('android')) document.querySelectorAll('a.store').forEach((a) => { a.href = 'https://play.google.com/store/apps/details?id=com.medasgi.spottr'; });
+
   // Header hairline once scrolled.
   const header = document.querySelector('header');
   addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
